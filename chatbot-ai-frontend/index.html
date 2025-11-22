@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini AI Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="header-content">
+          <div class="bot-info">
+            <div class="bot-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="bot-details">
+              <h1>Gemini AI Assistant</h1>
+              <span class="status" id="status">Online</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="action-btn" id="clear-chat" title="Clear chat">
+              <i class="fas fa-trash"></i>
+            </button>
+            <button class="action-btn" id="settings-btn" title="Settings">
+              <i class="fas fa-cog"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Container -->
+      <div class="chat-container">
+        <div id="chat-box" class="chat-box">
+          <div class="welcome-message">
+            <div class="bot-avatar-large">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h2>Welcome to Gemini AI Assistant!</h2>
+            <p>
+              I'm here to help you with any questions or tasks. Feel free to ask
+              me anything!
+            </p>
+            <div class="suggested-prompts">
+              <button
+                class="prompt-suggestion"
+                data-prompt="What can you help me with?"
+              >
+                What can you help me with?
+              </button>
+              <button class="prompt-suggestion" data-prompt="Tell me a joke">
+                Tell me a joke
+              </button>
+              <button
+                class="prompt-suggestion"
+                data-prompt="Help me write a story"
+              >
+                Help me write a story
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div id="typing-indicator" class="typing-indicator hidden">
+          <div class="typing-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <form id="chat-form" class="chat-input-form">
+        <div class="input-container">
+          <textarea
+            id="user-input"
+            placeholder="Type your message..."
+            autocomplete="off"
+            required
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <div class="input-actions">
+            <button type="submit" id="send-btn" class="send-btn" disabled>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        <div class="input-footer">
+          <span class="char-counter" id="char-counter">0/2000</span>
+          <span class="powered-by">Powered by Gemini AI</span>
+        </div>
+        <div class="developer-info">Developed by Aditya Eka Arifyanto</div>
+      </form>
+    </div>
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-exclamation-triangle"></i> Connection Error</h3>
+          <button class="close-modal" id="close-error-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="error-message">
+            Unable to connect to the AI service. Please try again later.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="retry-btn">Retry</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=20251121"></script>
+  </body>
+</html>
